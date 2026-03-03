@@ -1,0 +1,238 @@
+<!-- FONT AWESOME (ICONS) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+/* =========================================================
+   PREMIUM FEATURE SECTION – CHEAT PRO 2.0
+   Font Awesome Icons + 3D Tilt Glass Cards
+========================================================= */
+
+.cp-features {
+  padding: 120px 0 160px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cp-features-inner {
+  width: 100%;
+  max-width: 1500px;
+  padding: 0 40px;
+}
+
+/* HEADER ------------------------------------------------ */
+.cp-feat-header {
+  text-align: center;
+  margin-bottom: 80px;
+  opacity: 0;
+  animation: cpFadeUp 0.9s ease forwards;
+}
+
+.cp-feat-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cp-feat-sub {
+  margin-top: 8px;
+  font-size: 1.05rem;
+  color: #aeb4c5;
+}
+
+.cp-feat-line {
+  width: 200px;
+  height: 3px;
+  border-radius: 999px;
+  margin: 15px auto 0;
+  background: linear-gradient(90deg,
+    rgba(77,124,255,0) 0%,
+    rgba(77,124,255,1) 40%,
+    rgba(106,162,255,1) 70%,
+    rgba(77,124,255,0) 100%);
+  box-shadow: 0 0 16px rgba(77,124,255,0.7);
+}
+
+/* GRID -------------------------------------------------- */
+.cp-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 45px;
+}
+
+/* CARD -------------------------------------------------- */
+.cp-feat-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 48px 36px;
+  text-align: center;
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+  transition: transform .35s ease, background .3s ease, border .3s ease;
+  opacity: 0;
+  animation: cpFadeUp 0.9s ease forwards;
+}
+
+.cp-feat-card:nth-child(2) { animation-delay: .08s; }
+.cp-feat-card:nth-child(3) { animation-delay: .16s; }
+
+.cp-feat-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: rgba(77,124,255,0.35);
+  background: rgba(255,255,255,0.09);
+}
+
+/* ICON -------------------------------------------------- */
+.cp-feat-icon-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 26px;
+}
+
+.cp-feat-icon-orbit {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    rgba(77,124,255,0.45),
+    rgba(77,124,255,0)
+  );
+  filter: blur(25px);
+  animation: cpPulseGlow 3s ease-in-out infinite;
+}
+
+.cp-feat-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #4d7cff, #6aa2ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #ffffff;
+  font-size: 42px;
+
+  transform: translateZ(35px);
+  box-shadow: 0 12px 30px rgba(77,124,255,0.5);
+}
+
+/* TEXT -------------------------------------------------- */
+.cp-feat-card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.cp-feat-card p {
+  color: #c7cad5;
+  font-size: 1rem;
+  line-height: 1.65rem;
+}
+
+/* ANIMATIONS ------------------------------------------- */
+@keyframes cpFadeUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cpPulseGlow {
+  0%   { opacity: .6; transform: scale(1); }
+  50%  { opacity: .95; transform: scale(1.15); }
+  100% { opacity: .6; transform: scale(1); }
+}
+
+/* RESPONSIVE ------------------------------------------- */
+@media (max-width: 768px) {
+  .cp-features-inner {
+    padding: 0 20px;
+  }
+  .cp-feat-title {
+    font-size: 2.3rem;
+  }
+  .cp-feat-card {
+    padding: 36px 26px;
+  }
+}
+</style>
+
+<section class="cp-features">
+  <div class="cp-features-inner">
+
+    <!-- HEADER -->
+    <div class="cp-feat-header">
+      <h2 class="cp-feat-title">Our Features</h2>
+      <p class="cp-feat-sub">
+        Discover the powerful features that elevate Cheat Pro above the competition.
+      </p>
+      <div class="cp-feat-line"></div>
+    </div>
+
+    <!-- GRID -->
+    <div class="cp-feat-grid">
+
+      <!-- CARD 1 -->
+      <div class="cp-feat-card" data-tilt>
+        <div class="cp-feat-icon-wrap">
+          <div class="cp-feat-icon-orbit"></div>
+          <div class="cp-feat-icon">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+        </div>
+        <h3>24/7 Customer Support</h3>
+        <p>
+          Instant, dedicated help from real specialists — fast, reliable and always available.
+        </p>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="cp-feat-card" data-tilt>
+        <div class="cp-feat-icon-wrap">
+          <div class="cp-feat-icon-orbit"></div>
+          <div class="cp-feat-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+        </div>
+        <h3>Maximum Protection</h3>
+        <p>
+          Kernel-level loaders, encrypted authentication and elite security engineered for zero detection.
+        </p>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="cp-feat-card" data-tilt>
+        <div class="cp-feat-icon-wrap">
+          <div class="cp-feat-icon-orbit"></div>
+          <div class="cp-feat-icon">
+            <i class="fa-solid fa-fingerprint"></i>
+          </div>
+        </div>
+        <h3>Exclusive Features</h3>
+        <p>
+          Premium performance upgrades and exclusive Cheat Pro–only tools & enhancements.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3D TILT (VANILLA TILT) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" integrity="sha512-hHjq5rW9JZ9gB+cU4B3k8rD3RkPCkEjyx7FHQxvV7C15OdyDOFPGDfGcAq1h/4t3nvOuzdquynjUTvEKt9uFqA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+  VanillaTilt.init(document.querySelectorAll(".cp-feat-card[data-tilt]"), {
+    max: 12,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.25
+  });
+</script>

@@ -1,0 +1,221 @@
+<section class="cp-compare">
+  <div class="cp-compare-head">
+    <span class="cp-badge">LIVE PREVIEW</span>
+    <h2>Our Software In Action</h2>
+    <p>Real gameplay. Real advantage. No filters.</p>
+  </div>
+
+  <div class="before-after-container">
+    <div class="before-after-wrapper" id="compareContainer">
+      {% if properties.before_image %}
+        <img src="{{ properties.before_image | imageUrl }}" class="before-image" alt="With Cheat">
+      {% else %}
+        <div class="before-image-placeholder">
+          <p>Please add a "Before Image (With Cheat)" in the component settings</p>
+        </div>
+      {% endif %}
+
+      {% if properties.after_image %}
+        <img src="{{ properties.after_image | imageUrl }}" class="after-image" alt="Non Cheat">
+      {% else %}
+        <div class="after-image-placeholder">
+          <p>Please add an "After Image (Non Cheat)" in the component settings</p>
+        </div>
+      {% endif %}
+
+      <div class="compare-line"></div>
+      <div class="slider" id="slider">
+        <span>‹ ›</span>
+      </div>
+
+      <div class="compare-label left">WITH CHEAT</div>
+      <div class="compare-label right">NON CHEAT</div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.cp-compare {
+  padding: 120px 0 160px;
+  background: radial-gradient(circle at top, rgba(77,124,255,.18), #05070d 55%);
+}
+
+.cp-compare-head {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.cp-compare-head h2 {
+  font-size: clamp(2.6rem, 4vw, 3.8rem);
+  font-weight: 800;
+  color: #e6ecff;
+}
+
+.cp-compare-head p {
+  color: #9aa3b8;
+  font-size: 1.1rem;
+}
+
+.cp-badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 18px;
+  font-size: .75rem;
+  letter-spacing: .18em;
+  color: #6aa2ff;
+  border-radius: 999px;
+  background: rgba(77,124,255,.12);
+  border: 1px solid rgba(77,124,255,.35);
+}
+
+
+.before-after-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.before-after-wrapper {
+  position: relative;
+  width: 100%;
+  height: min(75vh, 900px);
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow:
+    0 40px 120px rgba(0,0,0,.9),
+    0 0 0 1px rgba(255,255,255,.05);
+}
+
+
+.before-image,
+.after-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.before-image-placeholder,
+.after-image-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(77,124,255,.08);
+  border: 2px dashed rgba(77,124,255,.3);
+  color: #9aa3b8;
+  text-align: center;
+  padding: 40px;
+  font-size: 1rem;
+}
+
+.after-image-placeholder {
+  clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+}
+
+.after-image {
+  clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+}
+
+
+.compare-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #4d7cff, transparent);
+  box-shadow: 0 0 30px rgba(77,124,255,.9);
+  z-index: 4;
+}
+
+
+.slider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at top, #6aa2ff, #4d7cff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  z-index: 5;
+  box-shadow:
+    0 0 50px rgba(77,124,255,.9),
+    0 25px 60px rgba(0,0,0,.9);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+
+.compare-label {
+  position: absolute;
+  top: 22px;
+  padding: 8px 16px;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  background: rgba(5,7,13,.65);
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+  color: #e6ecff;
+  z-index: 6;
+}
+
+.compare-label.left { left: 22px; }
+.compare-label.right { right: 22px; }
+
+
+@media (max-width: 768px) {
+  .before-after-wrapper {
+    height: 55vh;
+    border-radius: 16px;
+  }
+
+  .slider {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+}
+</style>
+
+<script>
+const slider = document.getElementById('slider');
+const afterImage = document.querySelector('.after-image');
+const line = document.querySelector('.compare-line');
+const container = document.getElementById('compareContainer');
+
+let dragging = false;
+
+function update(x) {
+  const r = container.getBoundingClientRect();
+  let p = ((x - r.left) / r.width) * 100;
+  p = Math.max(0, Math.min(100, p));
+  slider.style.left = p + '%';
+  line.style.left = p + '%';
+  afterImage.style.clipPath =
+    `polygon(${p}% 0%,100% 0%,100% 100%,${p}% 100%)`;
+}
+
+container.addEventListener('mousedown', e => { dragging = true; update(e.clientX); });
+window.addEventListener('mousemove', e => dragging && update(e.clientX));
+window.addEventListener('mouseup', () => dragging = false);
+
+container.addEventListener('touchstart', e => { dragging = true; update(e.touches[0].clientX); });
+window.addEventListener('touchmove', e => dragging && update(e.touches[0].clientX));
+window.addEventListener('touchend', () => dragging = false);
+</script>

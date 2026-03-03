@@ -1,0 +1,83 @@
+<div class="container cp-status-page component" data-component-id="{{ componentId }}">
+
+<div class="cp-section-header">
+    <div class="cp-section-title-wrap">
+      <div class="cp-section-kicker">CHEAT PRO 2.0</div>
+      <h2 class="cp-section-title">
+        LIVE <span class="cp-title-highlight">STATUS</span>
+      </h2>
+      <div class="cp-title-underline"></div>
+
+      {% if properties.subtitle %}
+        <p class="cp-section-subtitle">
+          {{ properties.subtitle | renderString }}
+        </p>
+      {% else %}
+        <p class="cp-section-subtitle">
+          Track status for high-quality cheats with instant delivery..
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+  
+
+  <!-- FILTER -->
+  <div class="cp-status-filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="undetected">Undetected</button>
+    <button class="filter-btn" data-filter="updating">Updating</button>
+    <button class="filter-btn" data-filter="outdated">Outdated</button>
+
+    <div class="cp-status-search">
+      <input type="text" id="statusSearch" placeholder="Search product...">
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="cp-status-grid" id="statusGrid">
+
+    {% for product in sortedItems %}
+      {% if product.type != 'group' %}
+        {% render_snippet "status-card.njk", product=product %}
+      {% endif %}
+    {% endfor %}
+
+  </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".cp-status-card");
+  const search = document.getElementById("statusSearch");
+
+  // FILTER
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      let f = btn.dataset.filter;
+
+      cards.forEach(c => {
+        let status = c.dataset.status;
+        c.style.display = (f === "all" || f === status) ? "" : "none";
+      });
+    });
+  });
+
+  // SEARCH
+  search.addEventListener("input", () => {
+    let term = search.value.toLowerCase();
+
+    cards.forEach(card => {
+      let name = card.dataset.name;
+      card.style.display = name.includes(term) ? "" : "none";
+    });
+  });
+
+});
+</script>

@@ -1,0 +1,329 @@
+<section class="container py-20 component cp-products-section" id="{{ componentId }}" data-component-id="{{ componentId }}">
+
+  <style>
+    /* ================================
+       CHEAT PRO 2.0 – PRODUCTS SECTION
+       (Option C – All / Singles / Groups / Sort)
+       ================================ */
+
+    .cp-products-section {
+      padding-top: 32px;
+      padding-bottom: 60px;
+    }
+
+    /* HEADER -------------------------------------- */
+    .cp-section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cp-section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cp-section-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a93a8;
+    }
+
+    .cp-section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f5f7ff;
+    }
+
+    .cp-title-highlight {
+      background: linear-gradient(90deg, #4d7cff, #6aa2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+   .cp-title-underline {
+  margin-top: 4px;
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    rgba(77,124,255,0) 0%,
+    rgba(77,124,255,1) 40%,
+    rgba(106,162,255,1) 70%,
+    rgba(106,162,255,0) 100%
+  );
+  box-shadow: 0 0 12px rgba(77,124,255,0.65);
+}
+
+
+    .cp-section-subtitle {
+      margin-top: 6px;
+      color: #9aa0ad;
+      font-size: 0.9rem;
+      max-width: 420px;
+    }
+
+    /* FILTER ROW ---------------------------------- */
+    .cp-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .cp-filter-btn {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(18, 21, 28, 0.9);
+      color: #d5d9e4;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .cp-filter-btn:hover {
+      background: rgba(40, 46, 60, 0.95);
+      border-color: rgba(255,255,255,0.16);
+      transform: translateY(-1px);
+    }
+
+    .cp-filter-btn.cp-filter-active {
+      background: #4d7cff;
+      border-color: #4d7cff;
+      color: #fff;
+    }
+
+    /* PANEL / BOX --------------------------------- */
+    .cp-products-panel {
+      margin-top: 8px;
+      background: rgba(13, 16, 23, 0.95);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 26px 24px 30px 24px;
+    }
+
+    /* INFO BAR oben im Panel ---------------------- */
+    .cp-info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+      color: #9aa0ad;
+    }
+
+    .cp-info-left span {
+      color: #f5f7ff;
+    }
+
+    .cp-info-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cp-info-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4d7cff;
+      box-shadow: 0 0 12px rgba(77,124,255,0.8);
+    }
+
+    .cp-info-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.78rem;
+    }
+
+    /* GRID --------------------------------------- */
+    .cp-products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .cp-products-panel {
+        padding: 20px 16px 22px 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cp-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cp-section-subtitle {
+        max-width: 100%;
+      }
+      .cp-filter-row {
+        justify-content: flex-start;
+      }
+    }
+
+
+  .cp-letters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .cp-letter-btn {
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(18, 21, 28, 0.9);
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    color: #d5d9e4;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .18s ease;
+  }
+
+  .cp-letter-btn:hover {
+    background: rgba(40,46,60,0.9);
+    border-color: rgba(255,255,255,0.16);
+  }
+
+  .cp-letter-active {
+    background: #4d7cff !important;
+    border-color: #4d7cff !important;
+    color: #fff !important;
+  }
+
+/* Prevent card stretching when few items are visible */
+.cp-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-items: start !important;
+}
+
+
+  </style>
+
+  <!-- HEADER + FILTERS -->
+  <div class="cp-section-header">
+    <div class="cp-section-title-wrap">
+      <div class="cp-section-kicker">CHEAT PRO 2.0</div>
+      <h2 class="cp-section-title">
+        UNIQUE <span class="cp-title-highlight">SOFTWARE</span>
+      </h2>
+      <div class="cp-title-underline"></div>
+
+      {% if properties.subtitle %}
+        <p class="cp-section-subtitle">
+          {{ properties.subtitle | renderString }}
+        </p>
+      {% else %}
+        <p class="cp-section-subtitle">
+          Browse undetected, high-quality cheats with instant delivery and live status tracking.
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="cp-filter-row">
+      <!-- A–Z LETTER FILTER BAR -->
+<div class="cp-letters-row" id="cpLettersRow">
+  <button class="cp-letter-btn cp-letter-active" data-letter="all">All</button>
+  {% for char in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+    <button class="cp-letter-btn" data-letter="{{ char }}">{{ char }}</button>
+  {% endfor %}
+</div>
+
+      <button class="cp-filter-btn cp-filter-active" data-filter="all">
+        All
+      </button>
+      <button class="cp-filter-btn" data-filter="single">
+        Singles
+      </button>
+      <button class="cp-filter-btn" data-filter="group">
+        Groups
+      </button>
+      <button class="cp-filter-btn" data-sort="asc">
+        A → Z
+      </button>
+      <button class="cp-filter-btn" data-sort="desc">
+        Z → A
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL + GRID -->
+  <div class="cp-products-panel">
+
+    <!-- INFO BAR -->
+    <div class="cp-info-bar">
+      <div class="cp-info-left">
+        <span id="cpProductsCount">
+          {# wird per JS aktualisiert #}
+        </span>
+        Products visible
+      </div>
+      <div class="cp-info-right">
+        <div class="cp-info-dot"></div>
+        <div class="cp-info-pill">
+          Live filter: All / Singles / Groups + A–Z sorting
+        </div>
+      </div>
+    </div>
+
+    <div class="cp-products-grid" id="cpProductsGrid">
+      {% if properties.ids|length == 0 %}
+        {% for product in sortedItems %}
+          {% if product.type == 'group' or not product.group_id %}
+            {% render_snippet "product-card.njk", product=product %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for product in helpers.components.products.getItemsByIds(sortedItems, properties.ids) %}
+          {% render_snippet "product-card.njk", product=product %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# =============================
+   GROUP MODALS – LOGIK WIE VORHER
+   ============================= #}
+{% for product in sortedItems %}
+  {% if product.type == 'group' %}
+    <div class="modal fade" id="group-modal-{{ product.id }}" tabindex="-1" aria-labelledby="group-modal-{{ product.id }}-label" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="group-modal-{{ product.id }}-label">
+              {{ product.name }} Products
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="cp-products-grid">
+              {% for product in product.products %}
+                {% render_snippet "product-card.njk", product=product %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}

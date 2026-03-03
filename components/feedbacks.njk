@@ -1,0 +1,120 @@
+<div class="cp-payment-wrapper">
+  <div class="cp-payment-card">
+    <div class="cp-payment-grid">
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+      </div>
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Discover_Card_logo.svg" alt="Discover">
+      </div>
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/16/Diners_Club_Logo3.svg" alt="Diners Club">
+      </div>
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/JCB_logo.svg" alt="JCB">
+      </div>
+
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/JCB_logo.svg" alt="JCB">
+      </div>
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/UnionPay_logo.svg" alt="UnionPay">
+      </div>
+      <div class="cp-pay">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Apple_Pay_logo.svg" alt="Apple Pay">
+      </div>
+      <div class="cp-pay dark">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay">
+      </div>
+    </div>
+
+    <div class="cp-payment-text">
+      <strong>Safe Payments.</strong>
+      <span>We use trusted providers to ensure your payments are safe.</span>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===== WRAPPER (keine Layout-Zerstörung) ===== */
+.cp-payment-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 80px 0;
+}
+
+/* ===== CARD ===== */
+.cp-payment-card {
+  width: 720px;
+  max-width: 92%;
+  padding: 28px 32px 26px;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 120% at top left, rgba(90,130,255,0.12), transparent 60%),
+    linear-gradient(180deg, rgba(15,20,35,0.92), rgba(8,10,20,0.96));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.65),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ===== GRID ===== */
+.cp-payment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* ===== PAYMENT TILE ===== */
+.cp-pay {
+  height: 78px;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .25s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 8px 20px rgba(0,0,0,0.35);
+}
+
+.cp-pay img {
+  max-height: 38px;
+  max-width: 90%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+.cp-pay.dark {
+  background:
+    linear-gradient(180deg, rgba(30,30,30,0.9), rgba(10,10,10,0.95));
+}
+
+.cp-pay:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 16px 36px rgba(0,0,0,0.6),
+    0 0 24px rgba(90,130,255,0.35);
+}
+
+/* ===== TEXT ===== */
+.cp-payment-text {
+  font-size: 0.95rem;
+  color: #9aa4c0;
+}
+
+.cp-payment-text strong {
+  color: #eaf0ff;
+  font-weight: 600;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 640px) {
+  .cp-payment-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>

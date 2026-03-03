@@ -1,0 +1,576 @@
+{# ==========================================================
+   CHEAT PRO 2.0 – SUPPORT HUB PANEL
+   Glas-Discord-Panel im blauen Theme
+========================================================== #}
+
+<section class="cp-support-hub component" data-component-id="support-hub">
+  <div class="cp-support-container">
+
+    {# ================= LEFT CONTENT ================= #}
+    <div class="cp-support-left">
+
+      <div class="cp-support-kicker">
+        <span class="cp-support-dot"></span>
+        Live, friendly & fast
+      </div>
+
+      <h2 class="cp-support-title">
+        Join <span class="cp-support-title-highlight">EngineX.</span>
+      </h2>
+
+      <p class="cp-support-sub">
+        Support, order updates, product ideas and sneak peeks — everything happens inside our Discord.<br />
+        Our staff is online almost all day, and the community responds instantly.
+      </p>
+
+      <div class="cp-support-feature-row">
+        <div class="cp-support-feature-pill">
+          <span class="cp-support-feature-icon">⚡</span>
+          <span>24/7 staff</span>
+        </div>
+        <div class="cp-support-feature-pill">
+          <span class="cp-support-feature-icon">✔</span>
+          <span>Verified products</span>
+        </div>
+        <div class="cp-support-feature-pill">
+          <span class="cp-support-feature-icon">🔒</span>
+          <span>Private channels</span>
+        </div>
+      </div>
+
+      <div class="cp-support-cta-wrap">
+        {% if shop.discord_url %}
+          <a href="{{ shop.discord_url }}" class="cp-support-cta" target="_blank">
+            <span class="cp-support-cta-icon">
+              <!-- Discord Icon (simple) -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M20.317 4.369A19.791 19.791 0 0 0 16.558 3a13.276 13.276 0 0 0-.664 1.375 18.2 18.2 0 0 0-3.788-.394a18.2 18.2 0 0 0-3.79.394A13.147 13.147 0 0 0 7.65 3a19.736 19.736 0 0 0-3.758 1.369C1.18 9.063.37 13.585.73 18.06A19.9 19.9 0 0 0 6.09 20.1a14.657 14.657 0 0 0 1.56-2.541a8.802 8.802 0 0 1-1.476-.719c.125-.09.248-.183.366-.278a9.076 9.076 0 0 0 8.961 0c.12.095.242.188.366.278a8.758 8.758 0 0 1-1.48.722a14.392 14.392 0 0 0 1.562 2.539a19.9 19.9 0 0 0 5.36-2.04c.438-5.047-.75-9.53-3.95-13.691ZM9.687 14.509c-1.063 0-1.93-.974-1.93-2.168s.852-2.174 1.93-2.174s1.94.982 1.93 2.174c0 1.194-.852 2.168-1.93 2.168Zm4.648 0c-1.063 0-1.93-.974-1.93-2.168s.851-2.174 1.93-2.174s1.94.982 1.93 2.174c0 1.194-.851 2.168-1.93 2.168Z"/>
+              </svg>
+            </span>
+            <span class="cp-support-cta-label">Join Discord</span>
+          </a>
+        {% else %}
+          <button class="cp-support-cta cp-support-cta-disabled" type="button" disabled>
+            <span class="cp-support-cta-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M20.317 4.369A19.791 19.791 0 0 0 16.558 3a13.276 13.276 0 0 0-.664 1.375 18.2 18.2 0 0 0-3.788-.394a18.2 18.2 0 0 0-3.79.394A13.147 13.147 0 0 0 7.65 3a19.736 19.736 0 0 0-3.758 1.369C1.18 9.063.37 13.585.73 18.06A19.9 19.9 0 0 0 6.09 20.1a14.657 14.657 0 0 0 1.56-2.541a8.802 8.802 0 0 1-1.476-.719c.125-.09.248-.183.366-.278a9.076 9.076 0 0 0 8.961 0c.12.095.242.188.366.278a8.758 8.758 0 0 1-1.48.722a14.392 14.392 0 0 0 1.562 2.539a19.9 19.9 0 0 0 5.36-2.04c.438-5.047-.75-9.53-3.95-13.691ZM9.687 14.509c-1.063 0-1.93-.974-1.93-2.168s.852-2.174 1.93-2.174s1.94.982 1.93 2.174c0 1.194-.852 2.168-1.93 2.168Zm4.648 0c-1.063 0-1.93-.974-1.93-2.168s.851-2.174 1.93-2.174s1.94.982 1.93 2.174c0 1.194-.851 2.168-1.93 2.168Z"/>
+              </svg>
+            </span>
+            <span class="cp-support-cta-label">Discord not configured</span>
+          </button>
+        {% endif %}
+      </div>
+
+      <p class="cp-support-note">
+        No spam. Instant access. Secure environment.
+      </p>
+    </div>
+
+    {# ================= RIGHT CARD ================= #}
+    <div class="cp-support-right">
+      <div class="cp-support-card">
+
+        <div class="cp-support-card-header">
+          <div class="cp-support-header-dots">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="cp-support-header-spacer"></div>
+
+          <button class="cp-support-header-pill">
+            ⚡ Instant help
+          </button>
+        </div>
+
+        <div class="cp-support-card-body">
+
+          <div class="cp-support-card-top">
+            <div class="cp-support-avatar">
+              <span>CP</span>
+            </div>
+            <div class="cp-support-card-meta">
+              <div class="cp-support-server-name">
+                {{ shop.name or 'Cheat Pro Store' }}
+              </div>
+              <div class="cp-support-server-tagline">
+                Premium cheat & spoofer products
+              </div>
+            </div>
+            {% if shop.discord_url %}
+              <a href="{{ shop.discord_url }}" class="cp-support-card-join" target="_blank">Join</a>
+            {% else %}
+              <button class="cp-support-card-join cp-support-card-join-disabled" type="button">Join</button>
+            {% endif %}
+          </div>
+
+          <div class="cp-support-online-pill">
+            <span class="cp-support-online-dot"></span>
+            <span>1,678 members online</span>
+          </div>
+
+          <div class="cp-support-avatars-row">
+            <span class="cp-avatar cp-avatar-1"></span>
+            <span class="cp-avatar cp-avatar-2"></span>
+            <span class="cp-avatar cp-avatar-3"></span>
+            <span class="cp-avatar cp-avatar-counter">+32</span>
+          </div>
+
+          <div class="cp-support-stats">
+            <div class="cp-support-stat">
+              <div class="cp-support-stat-value">2,415</div>
+              <div class="cp-support-stat-label">Total members</div>
+            </div>
+            <div class="cp-support-stat">
+              <div class="cp-support-stat-value">13,511</div>
+              <div class="cp-support-stat-label">Tickets solved</div>
+            </div>
+            <div class="cp-support-stat">
+              <div class="cp-support-stat-value">1.5m</div>
+              <div class="cp-support-stat-label">Avg response</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ==========================================================
+   CHEAT PRO 2.0 – SUPPORT HUB STYLES (BLUE THEME)
+   Kein Lila, nur Blues / Cyan
+========================================================== */
+
+.cp-support-hub {
+  position: relative;
+  padding: 90px 0 80px;
+}
+
+.cp-support-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  align-items: center;
+}
+
+/* COLORS */
+:root {
+  --cp-blue: #4d7cff;
+  --cp-blue-light: #65b8ff;
+  --cp-blue-soft: #a6c4ff;
+  --cp-cyan: #45d1ff;
+  --cp-bg-dark: #05070d;
+  --cp-panel: rgba(12,16,25,0.94);
+  --cp-panel-soft: rgba(11,16,25,0.82);
+  --cp-text-main: #f4f7ff;
+  --cp-text-muted: #a0a8bb;
+}
+
+/* LEFT SIDE ------------------------------------------------ */
+
+.cp-support-left {
+  flex: 1 1 420px;
+  max-width: 620px;
+  z-index: 1;
+}
+
+.cp-support-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--cp-blue-soft);
+  background: rgba(13,18,30,0.96);
+  border: 1px solid rgba(101,184,255,0.5);
+  box-shadow: 0 0 18px rgba(77,124,255,0.55);
+  margin-bottom: 18px;
+}
+
+.cp-support-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, #5bff6a 0, #1b6530 70%);
+  box-shadow: 0 0 8px rgba(91,255,106,0.8);
+}
+
+.cp-support-title {
+  font-size: clamp(2.4rem, 3vw, 2.9rem);
+  font-weight: 800;
+  color: var(--cp-text-main);
+  margin: 0 0 10px;
+}
+
+.cp-support-title-highlight {
+  background: linear-gradient(90deg, var(--cp-blue-light), var(--cp-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cp-support-sub {
+  font-size: 0.98rem;
+  color: var(--cp-text-muted);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.cp-support-feature-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cp-support-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10,14,22,0.95);
+  border: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.84rem;
+  color: var(--cp-blue-soft);
+}
+
+.cp-support-feature-icon {
+  font-size: 0.95rem;
+}
+
+/* CTA */
+
+.cp-support-cta-wrap {
+  margin-bottom: 10px;
+}
+
+.cp-support-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 12px 26px;
+  min-width: 260px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--cp-blue), var(--cp-cyan));
+  box-shadow:
+    0 18px 35px rgba(0,0,0,0.9),
+    0 0 32px rgba(77,124,255,0.8);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cp-support-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at left center, rgba(255,255,255,0.12), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cp-support-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 22px 40px rgba(0,0,0,1),
+    0 0 40px rgba(77,124,255,0.95);
+}
+
+.cp-support-cta:hover::after {
+  opacity: 1;
+}
+
+.cp-support-cta-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(5,7,13,0.32);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cp-support-cta-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cp-support-cta-label {
+  flex: 1;
+  text-align: left;
+}
+
+.cp-support-cta-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.cp-support-note {
+  font-size: 0.8rem;
+  color: rgba(160,168,187,0.8);
+}
+
+/* RIGHT CARD ------------------------------------------- */
+
+.cp-support-right {
+  flex: 1 1 380px;
+  max-width: 520px;
+}
+
+.cp-support-card {
+  background: radial-gradient(circle at top left, rgba(101,184,255,0.16), rgba(5,7,13,0.98));
+  border-radius: 26px;
+  padding: 16px 18px 18px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 30px 50px rgba(0,0,0,0.9),
+    0 0 40px rgba(45,80,170,0.75);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  animation: cpSupportFloat 9s ease-in-out infinite;
+}
+
+@keyframes cpSupportFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* HEADER BAR */
+
+.cp-support-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cp-support-header-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.cp-support-header-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(96,104,130,0.9);
+}
+
+.cp-support-header-spacer {
+  flex: 1;
+}
+
+.cp-support-header-pill {
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  border: none;
+  color: var(--cp-blue-soft);
+  background: rgba(10,14,22,0.95);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* CARD BODY */
+
+.cp-support-card-body {
+  background: var(--cp-panel-soft);
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+}
+
+/* TOP SERVER INFO */
+
+.cp-support-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cp-support-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cp-blue), var(--cp-cyan));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cp-support-card-meta {
+  flex: 1;
+}
+
+.cp-support-server-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cp-text-main);
+}
+
+.cp-support-server-tagline {
+  font-size: 0.8rem;
+  color: var(--cp-text-muted);
+}
+
+.cp-support-card-join {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--cp-blue-light), var(--cp-cyan));
+  box-shadow: 0 8px 18px rgba(0,0,0,0.85);
+  cursor: pointer;
+}
+
+.cp-support-card-join-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ONLINE PILL */
+
+.cp-support-online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10,16,24,0.96);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--cp-blue-soft);
+  margin-bottom: 10px;
+}
+
+.cp-support-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, #5bff6a, #1b6530);
+  box-shadow: 0 0 8px rgba(91,255,106,0.8);
+}
+
+/* AVATARS */
+
+.cp-support-avatars-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.cp-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #444;
+}
+
+.cp-avatar-1 {
+  background: linear-gradient(135deg, #4d7cff, #65b8ff);
+}
+.cp-avatar-2 {
+  background: linear-gradient(135deg, #45d1ff, #4d7cff);
+}
+.cp-avatar-3 {
+  background: linear-gradient(135deg, #8ed8ff, #4d7cff);
+}
+
+.cp-avatar-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #e6f3ff;
+  background: rgba(7,11,18,0.98);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+/* STATS */
+
+.cp-support-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+}
+
+.cp-support-stat {
+  background: rgba(7,10,18,0.96);
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.cp-support-stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cp-text-main);
+}
+
+.cp-support-stat-label {
+  font-size: 0.75rem;
+  color: var(--cp-text-muted);
+}
+
+/* RESPONSIVE ------------------------------------------- */
+
+@media (max-width: 992px) {
+  .cp-support-container {
+    padding: 0 20px;
+  }
+  .cp-support-card {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .cp-support-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cp-support-left,
+  .cp-support-right {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .cp-support-hub {
+    padding: 70px 0 60px;
+  }
+  .cp-support-sub {
+    font-size: 0.9rem;
+  }
+  .cp-support-cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .cp-support-stats {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

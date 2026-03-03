@@ -1,0 +1,188 @@
+<!-- ==========================================================
+     HERO SECTION (UPGRADED TEXT VERSION — BG UNTOUCHED)
+========================================================== -->
+
+<style>
+/* HERO BASE */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 0;
+}
+
+/* MOBILE SAFE HEIGHT */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 55vh;
+    }
+}
+
+/* BACKGROUND (UNVERÄNDERT!!) */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://i.imgur.com/rjQUKN2.png');
+    background-size: cover;
+    background-position: center top;
+    transform: scale(0.9); /* bleibt!! */
+    transform-origin: center top;
+    filter: brightness(0.85);
+    z-index: 1;
+    animation: heroFade 1.4s ease-out forwards;
+}
+
+/* FADE FOR NAVBAR */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(8,10,13,1) 0%,
+        rgba(8,10,13,0.65) 25%,
+        rgba(8,10,13,0.25) 55%,
+        rgba(8,10,13,0) 100%
+    );
+    z-index: 2;
+}
+
+/* ======================================
+   TEXT UPGRADE (NEU)
+====================================== */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+    opacity: 0;
+    animation: heroSlideUp 1s ease-out forwards;
+}
+
+/* MAIN TITLE */
+.hero-title {
+    font-size: 3.4rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+/* TYPEWRITER UND GLITCH STYLE */
+.hero-title .highlight {
+    background: linear-gradient(90deg, #4d7cff, #99cbff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+
+    border-right: 3px solid #5f9bff;
+    animation:
+        typing 1.7s steps(20) 0.4s forwards,
+        blinkCursor 0.9s infinite;
+}
+
+/* SUBTITLE */
+.hero-subtitle {
+    color: #bbc2d0;
+    font-size: 1.18rem;
+    margin-bottom: 35px;
+    max-width: 850px;
+    margin: 0 auto 35px auto;
+}
+
+/* BADGES */
+.hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero-badge {
+    padding: 11px 20px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 40px;
+    font-size: .88rem;
+    color: #e7eaf0;
+    backdrop-filter: blur(10px);
+    transition: .25s ease;
+}
+
+.hero-badge:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(77,124,255,0.4);
+}
+
+/* =======================
+   ANIMATIONS
+======================= */
+
+@keyframes heroFade {
+    from { opacity: 0; transform: scale(1.03); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heroSlideUp {
+    from { opacity: 0; transform: translateY(35px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+@keyframes typing {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+@keyframes blinkCursor {
+    50% { border-color: transparent; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .hero-title { font-size: 2.6rem; }
+}
+
+@media (max-width: 600px) {
+    .hero-title { font-size: 2rem; }
+}
+</style>
+
+
+<!-- HERO HTML -->
+<section class="hero-section">
+
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+
+    <h1 class="hero-title">
+      HIGH-QUALITY THEMES
+      <span class="highlight">CHEATPRO 2.0</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Your #1 trusted theme provider, offering high-quality, reliable products
+      for amazing prices.
+    </p>
+
+    <div class="hero-badges">
+      <span class="hero-badge">⚡ Instant Delivery</span>
+      <span class="hero-badge">🛡 Modern & Stylish</span>
+      <span class="hero-badge">🌐 10,000+ Customers</span>
+    </div>
+
+  </div>
+
+</section>

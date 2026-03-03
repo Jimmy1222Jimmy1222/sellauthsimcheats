@@ -1,0 +1,78 @@
+<div class="feedback-card">
+  <div class="fc-inner">
+
+    <!-- HEADER -->
+    <div class="fc-header">
+      <div class="fc-avatar">
+        <img src="https://api.dicebear.com/7.x/thumbs/svg?seed={{ feedback.author | urlencode }}" />
+      </div>
+
+      <div class="fc-info">
+        <h4 class="fc-author">{{ feedback.author }}</h4>
+        <div class="fc-stars">
+          {% for i in range(0, feedback.rating) %}
+          <span class="star filled">★</span>
+          {% endfor %}
+          {% for i in range(0, 5 - feedback.rating) %}
+          <span class="star empty">★</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="fc-message" x-data="{ open: false }">
+      <p class="fc-text">
+        <span>{{ feedback.message | safe | truncate(120, true, '') }}</span>
+
+        {% if feedback.message.length > 120 %}
+        <template x-if="!open">
+          <a href="javascript:void(0)" @click="open = true" class="fc-more">Read more</a>
+        </template>
+
+        <template x-if="open">
+          <span>
+            {{ feedback.message.slice(120) }}
+            <a href="javascript:void(0)" @click="open = false" class="fc-less">Read less</a>
+          </span>
+        </template>
+        {% endif %}
+      </p>
+    </div>
+
+    {% if feedback.reply %}
+    <div class="fc-reply" x-data="{ open: false }">
+      <p class="fc-reply-text">
+        <span>{{ feedback.reply | safe | truncate(90, true, '') }}</span>
+
+        {% if feedback.reply.length > 90 %}
+        <template x-if="!open">
+          <a href="javascript:void(0)" @click="open = true" class="fc-more">Show reply</a>
+        </template>
+
+        <template x-if="open">
+          <span>
+            {{ feedback.reply.slice(90) }}
+            <a href="javascript:void(0)" @click="open = false" class="fc-less">Hide reply</a>
+          </span>
+        </template>
+        {% endif %}
+      </p>
+      <p class="fc-reply-author">Reply by <b>{{ shop.name }}</b> — {{ feedback.replied_at | formatDate }}</p>
+    </div>
+    {% endif %}
+
+    <!-- FOOTER -->
+    <div class="fc-footer">
+      <span class="fc-product">
+        {% if feedback.items|length > 0 %}
+        {{ feedback.items[0].name }}{% if feedback.items.length > 1 %} & +{{ feedback.items.length - 1 }}{% endif %}
+        {% else %}
+        Deleted Product
+        {% endif %}
+      </span>
+      <span class="fc-date">{{ feedback.created_at | formatDate }}</span>
+    </div>
+
+  </div>
+</div>

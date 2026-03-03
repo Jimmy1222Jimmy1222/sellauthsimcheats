@@ -1,0 +1,432 @@
+<!-- FONT AWESOME FÜR ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-M9Cj2b0Jxb6W+o2C7yFATFvJfgbgwD1+f+z0Q5B7C5HeH0tY+Zb1T+M1q2TKh3IZxB7D5wVfQw7P2GqS+M2kg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+/* ============================================================
+   CHEAT PRO 2.0 – QUALITY COMPARISON SECTION
+   (verbesserte 500+ Linien Version – VS fix + Hover)
+============================================================ */
+
+/* SECTION WRAPPER --------------------------------------- */
+.cp-compare-section {
+  padding: 110px 0 150px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.cp-compare-shell {
+  width: 100%;
+  max-width: 1600px;
+  padding: 0 40px;
+}
+
+/* HEADER ------------------------------------------------ */
+.cp-compare-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.cp-compare-kicker {
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #7f8595;
+  margin-bottom: 8px;
+}
+
+.cp-compare-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.cp-compare-title span {
+  color: #4d7cff;
+}
+
+.cp-compare-subtitle {
+  font-size: 0.98rem;
+  color: #a9b1c7;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cp-compare-underline {
+  margin: 18px auto 0;
+  width: 220px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    rgba(77,124,255,0) 0%,
+    rgba(77,124,255,1) 35%,
+    rgba(120,170,255,1) 65%,
+    rgba(77,124,255,0) 100%
+  );
+  box-shadow: 0 0 16px rgba(77,124,255,0.65);
+}
+
+/* MAIN CONTAINER ---------------------------------------- */
+.cp-compare-card {
+  margin-top: 60px;
+  background: radial-gradient(circle at top left, rgba(77,124,255,0.3), transparent 55%),
+              radial-gradient(circle at bottom right, rgba(0,0,0,0.8), #05070e 65%);
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 26px 60px rgba(0,0,0,0.85),
+    0 0 60px rgba(0,0,0,0.8);
+  padding: 38px 40px 42px;
+}
+
+/* GRID LAYOUT: LEFT | VS | RIGHT ----------------------- */
+.cp-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 40px;       /* <-- Abstand, damit VS Bubble nichts berührt */
+  align-items: stretch;
+}
+
+/* SHARED PANEL BASE (LEFT + RIGHT) --------------------- */
+.cp-side-panel {
+  background: radial-gradient(circle at top, rgba(255,255,255,0.05), transparent 55%);
+  border-radius: 18px;
+  padding: 24px 26px 28px;
+  border: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+/* SIDE HEADERS ----------------------------------------- */
+.cp-side-header {
+  margin-bottom: 18px;
+}
+
+.cp-side-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cp-side-sub {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #8f96aa;
+}
+
+/* SCORE ROW -------------------------------------------- */
+.cp-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cp-score-label {
+  font-size: 0.8rem;
+  color: #949bb0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.cp-score-value {
+  font-size: 0.82rem;
+  color: #cdd3ec;
+}
+
+/* SCORE BAR -------------------------------------------- */
+.cp-score-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.6);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.cp-score-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4d7cff, #82a8ff);
+}
+
+.cp-score-fill.bad {
+  width: 60%;
+  background: linear-gradient(90deg, #ff4d6a, #ff9966);
+}
+
+/* LISTS ------------------------------------------------ */
+.cp-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ROWS (LEFT + RIGHT) ---------------------------------- */
+.cp-feature-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px 18px;
+  border-radius: 999px;
+
+  background: rgba(3,6,15,0.72);
+  border: 1px solid rgba(255,255,255,0.05);
+
+  color: #dfe4f5;
+  font-size: 0.95rem;
+  transition:
+    border-color 0.24s ease,
+    background 0.24s ease,
+    box-shadow 0.24s ease,
+    transform 0.24s ease;
+}
+
+/* HOVER EFFEKT – WIE NEBULA (Glow + Slide) ------------- */
+.cp-feature-row:hover {
+  background: rgba(9,16,35,0.95);
+  border-color: rgba(77,124,255,0.7);
+  box-shadow:
+    0 0 22px rgba(77,124,255,0.55),
+    0 10px 26px rgba(0,0,0,0.85);
+  transform: translateX(6px);
+}
+
+/* ICON BUBBLES ----------------------------------------- */
+.cp-icon-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+/* Good (green check) */
+.cp-icon-good {
+  background: rgba(0, 190, 120, 0.18);
+  color: #5dffb0;
+}
+
+/* Bad (red x) */
+.cp-icon-bad {
+  background: rgba(255, 50, 90, 0.2);
+  color: #ff7a9b;
+}
+
+/* Warn (yellow exclamation) */
+.cp-icon-warn {
+  background: rgba(255, 210, 80, 0.16);
+  color: #ffd666;
+}
+
+/* VS COLUMN -------------------------------------------- */
+.cp-vs-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Der Circle selbst */
+.cp-vs-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77,124,255,0.9), rgba(12,20,40,1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow:
+    0 0 30px rgba(77,124,255,0.8),
+    0 14px 40px rgba(0,0,0,0.9);
+  z-index: 2;
+}
+
+/* Outer glow ring */
+.cp-vs-circle::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(77,124,255,0.6), transparent 70%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+/* Animated ring */
+.cp-vs-ring {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px solid rgba(99,144,255,0.35);
+  box-shadow: 0 0 25px rgba(77,124,255,0.5);
+  animation: cpVsPulse 3.4s ease-in-out infinite;
+}
+
+/* PULSE ANIMATION – wie Glow vom Nebula VS ----------- */
+@keyframes cpVsPulse {
+  0%   { opacity: 0.45; transform: scale(1); }
+  50%  { opacity: 1;    transform: scale(1.15); }
+  100% { opacity: 0.45; transform: scale(1); }
+}
+
+/* RESPONSIVE ------------------------------------------- */
+@media (max-width: 1100px) {
+  .cp-compare-card {
+    padding: 32px 24px 30px;
+  }
+  .cp-compare-grid {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  .cp-vs-column {
+    order: -1;
+    padding-bottom: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cp-compare-shell { padding: 0 18px; }
+  .cp-compare-title { font-size: 2.2rem; }
+}
+</style>
+
+<!-- ============================================================
+   HTML
+============================================================ -->
+<section class="cp-compare-section">
+  <div class="cp-compare-shell">
+
+    <!-- HEADER -->
+    <div class="cp-compare-heading">
+      <div class="cp-compare-kicker">CHEAT PRO 2.0</div>
+      <h2 class="cp-compare-title">
+        Tired of Compromising on <span>Quality?</span>
+      </h2>
+      <p class="cp-compare-subtitle">
+        Discover why smart buyers choose Cheat Pro for premium cheats, instant access and unbeatable security —
+        instead of "other stores".
+      </p>
+      <div class="cp-compare-underline"></div>
+    </div>
+
+    <!-- MAIN COMPARISON CARD -->
+    <div class="cp-compare-card">
+      <div class="cp-compare-grid">
+
+        <!-- LEFT: CHEAT PRO STORE -------------------------------->
+        <div class="cp-side-panel">
+          <div class="cp-side-header">
+            <div class="cp-side-title">Cheat Pro Store</div>
+            <div class="cp-side-sub">Premium choice · trusted</div>
+          </div>
+
+          <div class="cp-score-row">
+            <span class="cp-score-label">Store score</span>
+            <span class="cp-score-value">10/10</span>
+          </div>
+          <div class="cp-score-track">
+            <div class="cp-score-fill"></div>
+          </div>
+
+          <div class="cp-feature-list">
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>24/7 customer support</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>Instant delivery after purchase</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>Verified & premium products</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>Free updates & fixes included</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>Secure payment gateway</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>Discord + ticket support</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-good"><i class="fa-solid fa-check"></i></div>
+              <span>Lifetime access on selected products</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER: VS CIRCLE (JETZT SAUBER ZENTRIERT) ----------->
+        <div class="cp-vs-column">
+          <div class="cp-vs-ring"></div>
+          <div class="cp-vs-circle">VS</div>
+        </div>
+
+        <!-- RIGHT: OTHER STORES --------------------------------->
+        <div class="cp-side-panel">
+          <div class="cp-side-header">
+            <div class="cp-side-title">Other stores</div>
+            <div class="cp-side-sub">Basic · slow · risky</div>
+          </div>
+
+          <div class="cp-score-row">
+            <span class="cp-score-label">Store score</span>
+            <span class="cp-score-value">6/10</span>
+          </div>
+          <div class="cp-score-track">
+            <div class="cp-score-fill bad"></div>
+          </div>
+
+          <div class="cp-feature-list">
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-bad"><i class="fa-solid fa-xmark"></i></div>
+              <span>Limited support hours</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-warn"><i class="fa-solid fa-exclamation"></i></div>
+              <span>Delivery sometimes delayed</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-bad"><i class="fa-solid fa-xmark"></i></div>
+              <span>Unverified / mixed products</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-warn"><i class="fa-solid fa-exclamation"></i></div>
+              <span>Few updates & slow fixes</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-bad"><i class="fa-solid fa-xmark"></i></div>
+              <span>Weak refund policy</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-warn"><i class="fa-solid fa-exclamation"></i></div>
+              <span>Standard quality, not optimized</span>
+            </div>
+            <div class="cp-feature-row">
+              <div class="cp-icon-circle cp-icon-bad"><i class="fa-solid fa-xmark"></i></div>
+              <span>Basic security & higher risk</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

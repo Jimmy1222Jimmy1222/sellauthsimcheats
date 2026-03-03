@@ -1,0 +1,32 @@
+<a href="{{ ('/product/' + product.path) | shopUrl }}" 
+   class="cp-status-card"
+   data-status="{{ product.status_text | lower }}"
+   data-name="{{ product.name | lower }}"
+>
+
+  <div class="cp-status-card-image">
+    {% if product.image_urls and product.image_urls[0] %}
+      <img src="{{ product.image_urls[0] }}" alt="{{ product.name }}">
+    {% else %}
+      <div class="cp-status-placeholder"></div>
+    {% endif %}
+  </div>
+
+  <div class="cp-status-card-body">
+    <h3 class="cp-status-title">{{ product.name }}</h3>
+
+    <div class="cp-status-badge" data-color="{{ product.status_color }}">
+      <span class="dot" style="background: {{ product.status_color }}"></span>
+      <span class="label">{{ product.status_text }}</span>
+    </div>
+
+    <div class="cp-status-stock">
+      {% if product.stock == 0 %}
+        Out of stock
+      {% else %}
+        In stock
+      {% endif %}
+    </div>
+  </div>
+
+</a>

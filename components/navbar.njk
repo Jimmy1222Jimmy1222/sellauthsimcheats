@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QuantumX – Premium Navbar</title>
+
+<style>
+/* --------------------------------------------------------------
+   ROOT VARS
+-------------------------------------------------------------- */
+:root {
+  --nav-top: rgba(15, 18, 23, 0.55);
+  --nav-bottom: rgba(10, 12, 16, 0.48);
+  --accent: #4d7cff;
+  --text-light: #e7eaf0;
+  --text-muted: #9aa0ad;
+  --border: rgba(255,255,255,0.10);
+  --container: 1350px;
+  --ease-smooth: cubic-bezier(.25,.8,.25,1);
+  --ease-fluid: cubic-bezier(.4,0,.2,1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080a0d;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-light);
+}
+
+/* --------------------------------------------------------------
+   GENERIC CONTAINER
+-------------------------------------------------------------- */
+.nav-container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* --------------------------------------------------------------
+   NAVBAR WRAPPER (GLASS + STICKY)
+-------------------------------------------------------------- */
+.navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 30; /* unter Search-Dropdown, aber über Content */
+  width: 100%;
+  backdrop-filter: blur(22px) saturate(200%);
+  background: rgba(12, 14, 18, 0.42);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: transform .35s var(--ease-smooth), opacity .3s ease;
+}
+
+/* Hide / Show on scroll */
+.navbar-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+.navbar-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------
+   TOP BAR
+-------------------------------------------------------------- */
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  background: transparent;
+}
+
+/* Brand + Glow */
+.nav-brand-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2; /* über Glow */
+}
+
+.nav-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-decoration: none;
+  z-index: 3; /* Text + Logo über Glow */
+}
+
+.nav-brand img {
+  height: 44px;
+  border-radius: 10px;
+}
+
+/* GLOW nur hinter Brand */
+.nav-brand-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 820px;
+  height: 280px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(77,123,255,1.25) 0%,
+    rgba(77,123,255,0.65) 30%,
+    rgba(77,123,255,0.08) 60%,
+    rgba(77,123,255,0) 100%
+  );
+  filter: blur(55px);
+  opacity: 1;
+  pointer-events: none;
+  z-index: -1; /* HINTER allem */
+}
+
+/* RIGHT SIDE ACTIONS */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Currency selector */
+.currency-selector select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.22s var(--ease-fluid);
+}
+.btn-primary:hover {
+  background: #6f8fff;
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.22s var(--ease-fluid);
+}
+.btn-icon:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+}
+.btn-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--accent);
+  padding: 2px 7px;
+  border-radius: 50px;
+  font-size: .65rem;
+  color: #fff;
+}
+
+/* --------------------------------------------------------------
+   BOTTOM BAR
+-------------------------------------------------------------- */
+.nav-bottom {
+  background: transparent;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 14px 0;
+}
+
+.bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+/* --------------------------------------------------------------
+   NAV LINKS + SLIDER + HOVER
+-------------------------------------------------------------- */
+.bottom-links {
+  position: relative;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.bottom-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding-bottom: 8px;
+  font-size: 0.97rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    color .2s ease,
+    transform .25s cubic-bezier(.25,.8,.25,1);
+}
+.bottom-link svg {
+  width: 18px;
+  height: 18px;
+}
+.bottom-link:hover {
+  color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+/* Glow underline per link */
+.bottom-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0px;
+  transform: translateX(-50%) scaleX(0);
+  height: 3px;
+  width: 40px;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(77,124,255,0) 0%,
+    rgba(77,124,255,1) 45%,
+    rgba(77,124,255,1) 55%,
+    rgba(77,124,255,0) 100%
+  );
+  border-radius: 8px;
+  box-shadow: 0 0 14px rgba(77,124,255,0.6);
+  transition:
+    transform .35s var(--ease-smooth),
+    opacity .22s ease-out,
+    width .33s cubic-bezier(.4,0,.2,1),
+    box-shadow .25s ease-out;
+}
+.bottom-link:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+  width: 56px;
+  box-shadow: 0 0 20px rgba(77,124,255,0.85);
+}
+.bottom-link.active {
+  color: var(--text-light);
+}
+.bottom-link.active::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+  width: 48px;
+  box-shadow: 0 0 18px rgba(77,124,255,0.75);
+}
+
+/* Slider underline (global) */
+.nav-slider {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  width: 40px;
+  background: linear-gradient(
+    90deg,
+    rgba(77,124,255,0),
+    rgba(77,124,255,1),
+    rgba(77,124,255,0)
+  );
+  border-radius: 8px;
+  box-shadow: 0 0 18px rgba(77,124,255,0.75);
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left .35s var(--ease-smooth),
+    width .35s var(--ease-smooth),
+    opacity .28s ease-out;
+}
+
+/* --------------------------------------------------------------
+   NAVBAR SEARCHBOX (TRIGGER)
+-------------------------------------------------------------- */
+.nav-searchbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 10px 14px;
+  border-radius: 12px;
+  width: 260px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: .25s ease;
+}
+.nav-searchbox:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+.nav-searchbox input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  color: #ddd;
+  pointer-events: none;
+}
+.nav-searchbox svg {
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------
+   SEARCH DROPDOWN PANEL (OPTION 2)
+-------------------------------------------------------------- */
+/* --------------------------------------------------------------
+   SEARCH DROPDOWN PANEL – WITH ANIMATION
+-------------------------------------------------------------- */
+.nav-search-panel {
+  display: block;
+  position: relative;
+  z-index: 40;
+
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+
+  background: rgba(8, 10, 15, 0.96);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.55);
+
+  transition:
+      max-height .45s cubic-bezier(.25,.8,.25,1),
+      opacity .35s ease-out,
+      padding .35s ease-out;
+}
+
+/* When opened */
+.nav-search-panel.open {
+  max-height: 500px; /* groß genug für alles */
+  opacity: 1;
+  padding-top: 18px;
+  padding-bottom: 22px;
+}
+
+.nav-search-panel.open .nav-search-panel-inner {
+  animation: dropFade .45s cubic-bezier(.25,.8,.25,1);
+}
+
+@keyframes dropFade {
+  0% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+.nav-search-panel-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 18px 32px 22px;
+}
+
+/* Search header row */
+.nav-search-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.nav-search-header .search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.nav-search-header input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: var(--text-light);
+}
+.nav-search-header input::placeholder {
+  color: rgba(200,205,215,0.7);
+}
+
+/* Optional close button */
+.nav-search-close {
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.14);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.nav-search-close:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+/* Product list */
+.nav-search-products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+/* Product card – same VIBE wie Hero */
+.nav-search-products .product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  text-decoration: none;
+  color: var(--text-light);
+  transition: .18s var(--ease-fluid);
+}
+.nav-search-products .product:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+
+.nav-search-products .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-search-products .image img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.nav-search-products .text h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.nav-search-products .text p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Right column (Stock info) */
+.nav-search-products .right {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .nav-searchbox {
+    width: 100%;
+  }
+  .nav-search-panel-inner {
+    padding: 16px 18px 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .nav-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .nav-actions {
+    justify-content: center;
+  }
+  .bottom-links {
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+}
+
+/* --------------------------------------------------------------
+   PREMIUM ACTION BUTTONS
+-------------------------------------------------------------- */
+
+/* Wrapping improvements */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(77,124,255,0.45);
+}
+
+/* ICONS */
+.nav-btn svg {
+    width: 20px;
+    height: 20px;
+    opacity: .85;
+    transition: opacity .2s ease, transform .25s ease;
+}
+
+.nav-btn:hover svg {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* CURRENCY SELECT BOX */
+.currency-selector select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    padding-right: 28px;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+
+    background-color: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 8px 14px;
+
+    font-size: 0.9rem;
+    color: var(--text-light);
+    cursor: pointer;
+
+    transition: .25s var(--ease-fluid);
+}
+
+.currency-selector select:hover {
+    background-color: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+}
+
+/* CART BADGE ON SEXY BUTTON */
+.nav-btn .count {
+    top: -6px;
+    right: -6px;
+    background: var(--accent);
+    padding: 2px 7px;
+    border-radius: 50px;
+    font-size: .65rem;
+    color: #fff;
+}
+
+/* LOGIN BUTTON — PREMIUM GLOW */
+.nav-login {
+    background: var(--accent);
+    border: none;
+    padding: 8px 22px;
+    color: #fff;
+    font-weight: 600;
+
+    transition: background .25s var(--ease-fluid), transform .25s var(--ease-fluid), box-shadow .3s ease;
+}
+
+.nav-login:hover {
+    background: #6f8fff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(77,124,255,0.55);
+}
+
+/* ============================================
+   ACTION BUTTONS 2.0 — ULTRA PREMIUM EDITION
+===============================================*/
+
+
+
+/* Hover Glow + Lift */
+
+
+/* Press (Click) Effect */
+.nav-actions .btn-icon:active,
+.nav-actions .btn-primary:active,
+.currency-selector select:active {
+    transform: scale(.96);
+    box-shadow: 0 0 8px rgba(77,124,255,0.35);
+}
+
+/* Ripple Animation */
+.nav-actions .btn-icon::after,
+.nav-actions .btn-primary::after,
+.currency-selector select::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+}
+
+.nav-actions .btn-icon:active::after,
+.nav-actions .btn-primary:active::after,
+.currency-selector select:active::after {
+    animation: ripple .5s ease-out;
+}
+
+@keyframes ripple {
+    0% { width: 0; height: 0; opacity: .4; }
+    100% { width: 220px; height: 220px; opacity: 0; }
+}
+
+/* Icon Micro Tilt */
+.btn-icon svg {
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.btn-icon:hover svg {
+    transform: translateY(-2px) scale(1.12) rotate(-4deg);
+    opacity: 1;
+}
+
+/* Login Button Special Animation */
+.btn-primary {
+    box-shadow: 0 0 0 rgba(77,124,255,0);
+}
+
+
+/* Cart Bounce when updated */
+.cart-bounce {
+    animation: cartBounce .55s cubic-bezier(.25,.8,.25,1);
+}
+
+@keyframes cartBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.22); }
+    55% { transform: scale(.92); }
+    80% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Currency Selector Upgrade */
+.currency-selector select {
+    padding-right: 28px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg fill='white' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+/* Dropdown Fade */
+.currency-selector select:focus {
+    box-shadow: 0 0 12px rgba(77,124,255,0.55);
+}
+
+/* Login button icon fix */
+
+/* INITIAL STATE (only on page load) */
+.navbar-wrapper.navbar-preload {
+    opacity: 0;
+    transform: translateY(-25px);
+}
+
+/* LOAD ANIMATION */
+@keyframes navbarDropSafe {
+    0% {
+        opacity: 0;
+        transform: translateY(-25px);
+        filter: blur(6px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar-wrapper.navbar-animate {
+    animation: navbarDropSafe 0.75s cubic-bezier(.25,.8,.25,1) forwards;
+    animation-delay: 0.1s;
+}
+
+
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 16px !important; /* NORMALES Padding */
+    padding-right: 20px !important;
+}
+
+.btn-login svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-left: 0;
+    opacity: 1 !important;
+}
+
+/* ACTIVE LINK (NEON BLUE) */
+.bottom-link.active {
+    color: #4d7cff !important;
+}
+
+.bottom-link.active svg {
+    stroke: #4d7cff !important;
+    filter: drop-shadow(0 0 6px #4d7cff);
+    transform: translateY(-1px);
+}
+
+/* Hover (leicht) */
+.bottom-link:hover svg {
+    stroke: #4d7cff;
+    filter: drop-shadow(0 0 4px #4d7cff);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================
+     PREMIUM NAVBAR
+=========================================================== -->
+<div class="navbar-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="nav-container">
+    <div class="nav-top">
+
+      <!-- Logo + Shopname -->
+      <div class="nav-brand-wrapper">
+        <a class="nav-brand" href="{{ '/' | shopUrl }}">
+          {% if global.components.navbar.show_logo and shop.image_url %}
+            <img src="{{ shop.image_url }}" alt="{{ shop.name }}">
+          {% endif %}
+          {% if global.components.navbar.show_shop_name %}
+            {{ shop.name }}
+          {% endif %}
+        </a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="nav-actions">
+
+        {# Currency selector (optional) #}
+        {% if not global.components.navbar.hide_currency_selector %}
+          {% if currency_rates_usd | length > 1 %}
+          <div class="currency-selector" x-data="{ cur: '{{ currency }}' }">
+    <select x-model="cur"
+            @change="window.location='/?currency=' + cur">
+        {% for code, rate in currency_rates_usd %}
+            <option value="{{ code }}"
+                {% if code.toUpperCase() == currency %} selected {% endif %}>
+                {{ currency_symbols[code] }} {{ code.toUpperCase() }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+
+          {% endif %}
+        {% endif %}
+
+        {# Cart button #}
+        {% if not global.components.navbar.hide_cart %}
+        <a href="{{ '/cart' | shopUrl }}" class="btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M7 22q-.825 0-1.412-.587T5 20t.588-1.412T7 18t1.413.588T9 20t-.587 1.413T7 22m10 0q-.825 0-1.412-.587T15 20t.588-1.412T17 18t1.413.588T19 20t-.587 1.413T17 22M6.15 6l2.4 5h7l2.75-5zM5.2 4h14.75q.575 0 .875.513t.025 1.037l-3.55 6.4q-.275.5-.737.775T15.55 13H8.1L7 15h11q.425 0 .713.288T19 16t-.288.713T18 17H7q-1.125 0-1.7-.987t-.05-1.963L6.6 11.6L3 4H2q-.425 0-.712-.288T1 3t.288-.712T2 2h1.625q.275 0 .525.15t.375.425zm3.35 7h7z"/>
+          </svg>
+          <template x-if="appCart.countWithQuantities > 0">
+            <span class="count">
+              <span x-text="appCart.countWithQuantities > 9 ? '9+' : appCart.countWithQuantities"></span>
+            </span>
+          </template>
+        </a>
+        {% endif %}
+
+        {# Login / Account button #}
+        {% if not global.components.navbar.hide_customer_dashboard %}
+          {% if shop_customer %}
+            <a href="{{ '/customer/dashboard' | shopUrl }}" class="btn-primary">
+              Account
+            </a>
+          {% else %}
+<button 
+  type="button"
+  data-bs-toggle="modal"
+  data-bs-target="#customer-login-modal"
+  class="btn-primary btn-login"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+    <path d="M128,24A56,56,0,1,0,184,80,56.06,56.06,0,0,0,128,24Zm0,96a40,40,0,1,1,40-40A40,40,0,0,1,128,120Zm0,16c-35.35,0-88,17.91-88,52v20a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V188C216,153.91,163.35,136,128,136Z"></path>
+  </svg>
+  Dashboard Login
+</button>
+
+
+
+          {% endif %}
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+<div class="nav-bottom">
+  <div class="nav-container bottom-inner">
+
+    <!-- Left: nav links -->
+    <div class="bottom-links">
+
+  <!-- HOME -->
+  <a
+    class="bottom-link"
+    data-link="/"
+    href="{{ '/' | shopUrl }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5" />
+      <path d="M5 11v10h14V11" />
+    </svg>
+    Home
+  </a>
+
+  <!-- PRODUCTS -->
+  <a
+    class="bottom-link"
+    data-link="#products"
+    href="/#products"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="2"/>
+      <rect x="14" y="3" width="7" height="7" rx="2"/>
+      <rect x="3" y="14" width="7" height="7" rx="2"/>
+      <rect x="14" y="14" width="7" height="7" rx="2"/>
+    </svg>
+    Products
+  </a>
+
+  <!-- REVIEWS -->
+  <a
+    class="bottom-link"
+    data-link="/feedback"
+    href="{{ '/feedback' | shopUrl }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l3 6 6 .8-4.5 4.1 1 6-5.5-3-5.5 3 1-6L3 9.8l6-.8 3-6z"/>
+    </svg>
+    Reviews
+  </a>
+
+  <!-- STATUS -->
+  <a
+    class="bottom-link"
+    data-link="/status"
+    href="{{ '/status' | shopUrl }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="20" x2="4" y2="10" />
+      <line x1="10" y1="20" x2="10" y2="4" />
+      <line x1="16" y1="20" x2="16" y2="14" />
+      <line x1="22" y1="20" x2="22" y2="7" />
+    </svg>
+    Status
+  </a>
+
+  <!-- DISCORD -->
+  <a
+    class="bottom-link"
+    data-link="/discord"
+    href="{{ 'https://discord.gg/enginex' | shopUrl }}"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 8c2-1 4-1 5-1s3 0 5 1" />
+      <path d="M9 17c1 1 2 1 3 1s2 0 3-1" />
+      <circle cx="9.5" cy="12" r="1.4" />
+      <circle cx="14.5" cy="12" r="1.4" />
+      <path d="M4 15c0-7 4-11 8-11s8 4 8 11" />
+    </svg>
+    Discord
+  </a>
+
+</div>
+
+<!-- Search trigger -->
+<div class="nav-searchbox" id="navSearchToggle">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" 
+       fill="none" stroke="#ccc" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round"
+       viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7"/>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  </svg>
+  <input type="text" placeholder="Search products..." readonly>
+</div>
+
+</div>
+
+
+  <!-- SEARCH DROPDOWN PANEL (unter Navbar) -->
+  <div class="nav-search-panel" id="navSearchPanel">
+    <div class="nav-search-panel-inner">
+
+      <!-- Header row -->
+      <div class="nav-search-header">
+        <div class="search-input-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#ccc" viewBox="0 0 256 256">
+            <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>
+          </svg>
+          <input type="text" id="navSearchInput" placeholder="Search for products...">
+        </div>
+
+        <div class="nav-search-close" id="navSearchClose">
+          Close
+        </div>
+      </div>
+
+      <!-- Products list (Hero-Style Content) -->
+      <div class="nav-search-products" id="navSearchProducts">
+
+        {% for product in sortedItems %}
+        {% if product.type != 'group' %}
+        <a href="{{ ('/product/' + product.path) | shopUrl }}"
+           class="product"
+           data-title="{{ product.name }}">
+
+          <div class="left">
+            <div class="image">
+              {% if product.image_urls|length > 0 %}
+                <img src="{{ product.image_urls[0] }}" class="img-fluid" />
+              {% elif product.image_url %}
+                <img src="{{ product.image_url }}" class="img-fluid" />
+              {% else %}
+                <div
+                  class="product-img-placeholder"
+                  style="color: {{ global.properties.theme_color }};"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="m222.72 67.91l-88-48.18a13.9 13.9 0 0 0-13.44 0l-88 48.18A14 14 0 0 0 26 80.18v95.64a14 14 0 0 0 7.28 12.27l88 48.18a13.92 13.92 0 0 0 13.44 0l88-48.18a14 14 0 0 0 7.28-12.27V80.18a14 14 0 0 0-7.28-12.27ZM127 30.25a2 2 0 0 1 1.92 0L212.51 76l-33.94 18.57l-84.52-46.26ZM122 223l-83-45.43a2 2 0 0 1-1-1.75V86.66l84 46ZM43.49 76l38.07-20.85l84.51 46.26L128 122.24ZM218 175.82a2 2 0 0 1-1 1.75L134 223v-90.36l36-19.71V152a6 6 0 0 0 12 0v-45.63l36-19.71Z"
+                    />
+                  </svg>
+                </div>
+              {% endif %}
+
+              {% if product.product_badges.card|length > 0 %}
+                <div class="badges">
+                  {% for productBadge in product.product_badges.card %}
+                    <div style="background-color: {{ productBadge.color }}" data-text="{{ productBadge.label }}" data-color="{{ productBadge.color }}">
+                      {% if productBadge.icon %}
+                        <i class="{{ productBadge.icon }}"></i>
+                      {% endif %}
+                      {{ productBadge.label }}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="text">
+              <h3>{{ product.name }}</h3>
+              <p>
+                {% if product.min_price != product.max_price %}
+                  <span x-text="appCurrency.format({{ product.min_price }}, '{{ product.currency }}')">
+                    {{ formatPrice(product.min_price, product.currency) }}
+                  </span>
+                  -
+                  <span x-text="appCurrency.format({{ product.max_price }}, '{{ product.currency }}')">
+                    {{ formatPrice(product.max_price, product.currency) }}
+                  </span>
+                {% elif product.min_price %}
+                  <span x-text="appCurrency.format({{ product.min_price }}, '{{ product.currency }}')">
+                    {{ formatPrice(product.min_price, product.currency) }}
+                  </span>
+                {% else %}
+                  -
+                {% endif %}
+
+                {% if product.min_price_slash and product.max_price_slash and product.min_price_slash != product.max_price_slash %}
+                  <s class="opacity-50">
+                    <span x-text="appCurrency.format({{ product.min_price_slash }}, '{{ product.currency }}')">
+                      {{ formatPrice(product.min_price_slash, product.currency) }}
+                    </span>
+                    -
+                    <span x-text="appCurrency.format({{ product.max_price_slash }}, '{{ product.currency }}')">
+                      {{ formatPrice(product.max_price_slash, product.currency) }}
+                    </span>
+                  </s>
+                {% elif product.min_price_slash %}
+                  <s class="opacity-50">
+                    <span x-text="appCurrency.format({{ product.min_price_slash }}, '{{ product.currency }}')">
+                      {{ formatPrice(product.min_price_slash, product.currency) }}
+                    </span>
+                  </s>
+                {% endif %}
+              </p>
+              <p class="stock text-primary">
+                {% if product.type == 'group' %}
+                  {{ product.products | length }} Products
+                {% else %}
+                  {% if product.stock === 0 %}
+                    Out of Stock
+                  {% elif product.hide_stock_count %}
+                    In Stock
+                  {% elif product.stock === -1 %}
+                    <span class="stock-unlimited">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35a56,56,0,1,1,0-79.2l.33.35,59.95,67.7a40,40,0,1,0,0-56.9l-8.52,9.62a8,8,0,1,1-12-10.61l8.69-9.81.33-.35A56,56,0,0,1,248,128Z"></path></svg>
+                      In Stock
+                    </span>
+                  {% else %}
+                    {{ product.stock + ' In Stock' }}
+                  {% endif %}
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+          <div class="right">
+            <p class="text-primary">
+              {% if product.type == 'group' %}
+                {{ product.products | length }} Products
+              {% else %}
+                {% if product.stock === 0 %}
+                  Out of Stock
+                {% elif product.hide_stock_count %}
+                  In Stock
+                {% elif product.stock === -1 %}
+                  <span class="stock-unlimited">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256"><path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35A56,56,0,0,1,248,128Z"></path></svg>
+                    In Stock
+                  </span>
+                {% else %}
+                  {{ product.stock + ' In Stock' }}
+                {% endif %}
+              {% endif %}
+            </p>
+          </div>
+
+        </a>
+        {% endif %}
+        {% endfor %}
+
+      </div>
+
+    </div>
+  </div>
+
+</div> <!-- /navbar-wrapper -->
+
+
+<!-- ==========================================================
+     JS – Active Link + Slider + Search Dropdown
+=========================================================== -->
+<script>
+// Active link + slider
+document.addEventListener("DOMContentLoaded", () => {
+  const links = document.querySelectorAll(".bottom-link");
+  const container = document.querySelector(".bottom-links");
+  if (!links.length || !container) return;
+
+  const slider = document.createElement("div");
+  slider.classList.add("nav-slider");
+  container.appendChild(slider);
+
+  let currentPath = window.location.pathname.toLowerCase();
+  if (currentPath.length > 1 && currentPath.endsWith("/")) {
+    currentPath = currentPath.slice(0, -1);
+  }
+
+  let activeEl = null;
+
+  links.forEach(link => {
+    let target = (link.getAttribute("data-link") || "").toLowerCase();
+    if (target.length > 1 && target.endsWith("/")) {
+      target = target.slice(0, -1);
+    }
+
+    if (target === "/") {
+      if (currentPath === "/") activeEl = link;
+    } else if (currentPath.startsWith(target)) {
+      activeEl = link;
+    }
+  });
+
+  if (!activeEl) activeEl = links[0];
+  activeEl.classList.add("active");
+
+  function moveSlider(el) {
+    const rect = el.getBoundingClientRect();
+    const parent = container.getBoundingClientRect();
+    const width = rect.width * 0.55;
+
+    slider.style.opacity = 1;
+    slider.style.width = width + "px";
+    slider.style.left = (rect.left - parent.left + rect.width / 2 - width / 2) + "px";
+  }
+
+  moveSlider(activeEl);
+
+  links.forEach(link => {
+    link.addEventListener("mouseenter", () => moveSlider(link));
+    link.addEventListener("mouseleave", () => moveSlider(activeEl));
+    link.addEventListener("click", () => {
+      activeEl.classList.remove("active");
+      activeEl = link;
+      activeEl.classList.add("active");
+      moveSlider(activeEl);
+    });
+  });
+
+  window.addEventListener("resize", () => moveSlider(activeEl));
+});
+
+// Navbar hide on scroll
+let lastScroll = 0;
+const navbar = document.querySelector(".navbar-wrapper");
+
+window.addEventListener("scroll", () => {
+  const current = window.scrollY;
+
+  if (current > lastScroll && current > 50) {
+    navbar.classList.add("navbar-hidden");
+    navbar.classList.remove("navbar-visible");
+  } else {
+    navbar.classList.add("navbar-visible");
+    navbar.classList.remove("navbar-hidden");
+  }
+
+  lastScroll = current;
+});
+
+// Search dropdown logic (Option 2)
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.getElementById("navSearchToggle");
+  const panel = document.getElementById("navSearchPanel");
+  const input = document.getElementById("navSearchInput");
+  const closeBtn = document.getElementById("navSearchClose");
+  const products = panel.querySelectorAll(".product");
+
+  if (!toggle || !panel || !input) return;
+
+  function openPanel() {
+    panel.classList.add("open");
+    // kleiner Delay für Safari, damit Focus klappt
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function closePanel() {
+    panel.classList.remove("open");
+    input.value = "";
+    products.forEach(p => p.classList.remove("d-none"));
+  }
+
+  toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (panel.classList.contains("open")) {
+      closePanel();
+    } else {
+      openPanel();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closePanel();
+    });
+  }
+
+  // Klick außerhalb schließt Panel
+  document.addEventListener("click", (e) => {
+    if (!panel.classList.contains("open")) return;
+    if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+      closePanel();
+    }
+  });
+
+  // ESC schließt Panel
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && panel.classList.contains("open")) {
+      closePanel();
+    }
+  });
+
+  // Filter-Logik wie Hero (nur ohne Alpine)
+  input.addEventListener("input", () => {
+    const term = input.value.toLowerCase().trim();
+    products.forEach(p => {
+      const title = (p.dataset.title || "").toLowerCase();
+      if (!term || title.includes(term)) {
+        p.classList.remove("d-none");
+      } else {
+        p.classList.add("d-none");
+      }
+    });
+  });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const nav = document.querySelector(".navbar-wrapper");
+
+    // Preload-Klasse setzen (Start Zustand)
+    nav.classList.add("navbar-preload");
+
+    // Kurz warten, dann Animation starten
+    setTimeout(() => {
+        nav.classList.add("navbar-animate");
+
+        // Nach der Animation wieder zum Scroll-System übergeben
+        nav.addEventListener("animationend", () => {
+            nav.classList.remove("navbar-preload");
+            nav.classList.remove("navbar-animate");
+
+            // Dadurch funktionieren deine scroll-hide Klassen wieder
+            nav.classList.add("navbar-visible");
+        });
+
+    }, 50);
+});
+</script>
+
+
+<script>
+// Cart bounce effect when count updates
+document.addEventListener("alpine:init", () => {
+    Alpine.effect(() => {
+        const cartBtn = document.querySelector(".btn-icon");
+        if (cartBtn && appCart.countWithQuantities > 0) {
+            cartBtn.classList.add("cart-bounce");
+            setTimeout(() => cartBtn.classList.remove("cart-bounce"), 600);
+        }
+    });
+});
+
+// Close modal on ESC with sexy fade-out
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        const modalEl = document.querySelector("#searchModal");
+        if (modalEl) {
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+        }
+    }
+});
+</script>
+
+
+
+
+
+
+</body>
+</html>

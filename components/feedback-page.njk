@@ -1,0 +1,20 @@
+<div class="container component" data-component-id="{{ componentId }}">
+  <section class="feedback-page">
+
+    <div class="fp-header">
+      <h1 class="fp-title">Customer Feedback</h1>
+      <p class="fp-subtitle">Real reviews from real users. Verified purchases only.</p>
+    </div>
+
+    <div class="fp-grid">
+      {% for feedback in feedbacks %}
+        {% render_snippet "feedback-card.njk", feedback=feedback %}
+      {% endfor %}
+    </div>
+
+    {% if feedbacksPaginator and feedbacksPaginator.last_page > 1 %}
+      {% render_snippet "pagination.njk", paginator=feedbacksPaginator %}
+    {% endif %}
+
+  </section>
+</div>

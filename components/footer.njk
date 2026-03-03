@@ -1,0 +1,506 @@
+{% set hasLinks = global.components.footer.links.length > 0 %}
+{% set hasLinks2 = global.components.footer.links_2.length > 0 %}
+{% set hasSocials = global.components.footer.show_socials %}
+{% set hasShopInfo = global.components.footer.show_shop_name or global.components.footer.show_logo %}
+{% set totalRightCols = 0 %}
+{% if hasLinks %}{% set totalRightCols = totalRightCols + 1 %}{% endif %}
+{% if hasLinks2 %}{% set totalRightCols = totalRightCols + 1 %}{% endif %}
+{% if hasSocials %}{% set totalRightCols = totalRightCols + 1 %}{% endif %}
+
+{% if global.components.footer.show_shop_name
+   or global.components.footer.show_logo
+   or global.components.footer.show_socials
+   or global.components.footer.links.length > 0 %}
+
+<footer class="footer cp-footer component" data-component-id="footer">
+
+  <style>
+    /* ============================================================
+       CHEAT PRO 2.0 – PREMIUM GLASS FOOTER
+       (verwendet deine Blau-Palette)
+    ============================================================ */
+
+    :root {
+      --cp-blue: #4d7cff;
+      --cp-blue-light: #6aa2ff;
+      --cp-blue-soft: #a6c4ff;
+      --cp-bg-dark: #05070d;
+      --cp-bg-panel: rgba(13, 17, 27, 0.78);
+      --cp-text-main: #e6ecff;
+      --cp-text-muted: #9aa3b8;
+      --cp-border-soft: rgba(77, 124, 255, 0.18);
+    }
+
+.cp-footer {
+    position: relative;
+    padding: 70px 0 40px;
+
+    background: rgba(15, 18, 26, 0.35) !important; /* Glass effect */
+    border-top: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+
+    /* dotted background */
+    .cp-footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* glow line oben (wie bei dir) */
+    .cp-footer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 65%;
+      height: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+          90deg,
+          rgba(77,124,255,0) 0%,
+          rgba(77,124,255,0.7) 45%,
+          rgba(106,162,255,0.9) 70%,
+          rgba(77,124,255,0) 100%
+        );
+      box-shadow: 0 0 20px rgba(77,124,255,0.6);
+    }
+
+    .cp-footer .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+    }
+
+    /* Layout ------------------------------------------------------ */
+    .cp-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    /* BRAND BLOCK LEFT ------------------------------------------- */
+    .cp-footer-brand-col {
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .cp-footer-brand {
+      background: var(--cp-bg-panel);
+      border-radius: 18px;
+      padding: 24px 26px;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow:
+        0 18px 40px rgba(0,0,0,0.9),
+        0 0 40px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cp-footer-brand-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cp-footer-logo-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top, rgba(77,124,255,0.5), rgba(77,124,255,0)),
+        rgba(8,10,18,0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 10px 26px rgba(0,0,0,0.9),
+        0 0 22px rgba(77,124,255,0.65);
+      overflow: hidden;
+    }
+
+    .cp-footer-logo-wrap img {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cp-footer-brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cp-footer-brand-name {
+      color: var(--cp-text-main);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cp-footer-brand-tagline {
+      font-size: 0.9rem;
+      color: var(--cp-text-muted);
+    }
+
+    .cp-footer-brand-desc {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: var(--cp-text-muted);
+      line-height: 1.55rem;
+    }
+
+    .cp-footer-brand-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cp-footer-brand-socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--cp-blue-soft);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none;
+      transition: 0.22s ease;
+    }
+
+    .cp-footer-brand-socials a:hover {
+      background: linear-gradient(135deg, var(--cp-blue), var(--cp-blue-light));
+      color: #fff;
+      box-shadow:
+        0 10px 24px rgba(77,124,255,0.6),
+        0 0 18px rgba(77,124,255,0.9);
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT COLUMNS ----------------------------------------------- */
+    .cp-footer-right-col {
+      flex: 1 1 360px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cp-footer-links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .cp-footer-links-group {
+      min-width: 150px;
+    }
+
+    .cp-footer-links-group h5 {
+      color: var(--cp-blue-soft);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cp-footer-links-group .nav {
+      gap: 2px;
+    }
+
+    .cp-footer-links-group .nav-link {
+      color: var(--cp-text-muted);
+      font-size: 0.92rem;
+      padding: 3px 0;
+      position: relative;
+      transition: 0.22s ease;
+    }
+
+    .cp-footer-links-group .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      width: 0;
+      background: linear-gradient(90deg, var(--cp-blue), var(--cp-blue-light));
+      box-shadow: 0 0 10px rgba(77,124,255,0.7);
+      transition: width 0.24s ease;
+    }
+
+    .cp-footer-links-group .nav-link:hover {
+      color: var(--cp-blue-light);
+      transform: translateX(2px);
+      text-shadow: 0 0 12px rgba(77,124,255,0.6);
+    }
+
+    .cp-footer-links-group .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .cp-footer-links-group.cp-footer-socials .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cp-footer-links-group.cp-footer-socials .nav-link::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, var(--cp-blue-light), transparent);
+      box-shadow: 0 0 8px rgba(77,124,255,0.8);
+      opacity: 0.85;
+    }
+
+    /* COPYRIGHT --------------------------------------------------- */
+    .cp-footer-bottom {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--cp-text-muted);
+    }
+
+    .cp-footer-bottom span {
+      opacity: 0.8;
+    }
+
+    .cp-footer-bottom a {
+      color: var(--cp-blue-soft);
+      text-decoration: none;
+      transition: 0.22s ease;
+    }
+
+    .cp-footer-bottom a:hover {
+      color: #fff;
+      text-shadow: 0 0 14px rgba(77,124,255,0.9);
+    }
+
+    /* Glow unten */
+    .cp-footer .container::after {
+      content: "";
+      position: absolute;
+      bottom: -130px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(
+        circle,
+        rgba(77,124,255,0.26),
+        rgba(77,124,255,0) 70%
+      );
+      opacity: 0.45;
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* RESPONSIVE -------------------------------------------------- */
+    @media (max-width: 992px) {
+      .cp-footer-row {
+        gap: 30px;
+      }
+      .cp-footer-right-col {
+        justify-content: flex-start;
+      }
+      .cp-footer-links-grid {
+        justify-content: flex-start;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cp-footer {
+        padding-top: 50px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .cp-footer-brand-col,
+      .cp-footer-right-col {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      .cp-footer-brand {
+        align-items: flex-start;
+      }
+      .cp-footer-links-grid {
+        gap: 26px;
+      }
+      .cp-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="container">
+    <div class="row cp-footer-row">
+
+      {# ===================== LEFT BRAND BLOCK ===================== #}
+      {% if hasShopInfo %}
+      <div class="cp-footer-brand-col">
+        <div class="cp-footer-brand">
+          <div class="cp-footer-brand-top">
+            {% if global.components.footer.show_logo and shop.image_url %}
+              <div class="cp-footer-logo-wrap">
+                <img src="{{ shop.image_url }}" alt="{{ shop.name }}">
+              </div>
+            {% endif %}
+
+            <div class="cp-footer-brand-title">
+              {% if global.components.footer.show_shop_name %}
+                <div class="cp-footer-brand-name">
+                  {{ shop.name }}
+                </div>
+              {% endif %}
+              <div class="cp-footer-brand-tagline">
+                Your trusted undetected cheat &amp; spoofer hub — optimized for performance and security.
+              </div>
+            </div>
+          </div>
+
+          <div class="cp-footer-brand-desc">
+            Premium-quality products, instant delivery and responsive support. Stay ahead of the competition with Cheat Pro 2.0.
+          </div>
+
+          <div class="cp-footer-brand-socials">
+            {% if shop.discord_url %}
+              <a href="{{ shop.discord_url }}" target="_blank">Discord</a>
+            {% endif %}
+            {% if shop.tiktok_url %}
+              <a href="{{ shop.tiktok_url }}" target="_blank">TikTok</a>
+            {% endif %}
+            {% if shop.youtube_url %}
+              <a href="{{ shop.youtube_url }}" target="_blank">YouTube</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      {# ===================== RIGHT LINK COLUMNS ==================== #}
+      {% if hasLinks or hasLinks2 or hasSocials %}
+      <div class="cp-footer-right-col">
+        <div class="cp-footer-links-grid">
+
+          {% if hasLinks %}
+          <div class="cp-footer-links-group">
+            <h5>
+              {% if global.components.footer.links.title %}
+                {{ global.components.footer.links.title }}
+              {% else %}
+                Navigation
+              {% endif %}
+            </h5>
+            <ul class="nav flex-column">
+              {% for link in global.components.footer.links %}
+                <li class="nav-item">
+                  <a
+                    href="{{ link.link | shopUrl }}"
+                    target="{{ 'blank' if link.new_tab }}"
+                    class="nav-link"
+                  >
+                    {{ link.text }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if hasLinks2 %}
+          <div class="cp-footer-links-group">
+            <h5>
+              {% if global.components.footer.links_2_title %}
+                {{ global.components.footer.links_2_title }}
+              {% else %}
+                Legal
+              {% endif %}
+            </h5>
+            <ul class="nav flex-column">
+              {% for link in global.components.footer.links_2 %}
+                <li class="nav-item">
+                  <a
+                    href="{{ link.link | shopUrl }}"
+                    target="{{ 'blank' if link.new_tab }}"
+                    class="nav-link"
+                  >
+                    {{ link.text }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if hasSocials %}
+          <div class="cp-footer-links-group cp-footer-socials">
+            <h5>Socials</h5>
+            <ul class="nav flex-column">
+              {% if shop.discord_url %}
+                <li class="nav-item">
+                  <a href="{{ shop.discord_url }}" class="nav-link" target="_blank">Discord</a>
+                </li>
+              {% endif %}
+              {% if shop.telegram_url %}
+                <li class="nav-item">
+                  <a href="{{ shop.telegram_url }}" class="nav-link" target="_blank">Telegram</a>
+                </li>
+              {% endif %}
+              {% if shop.instagram_url %}
+                <li class="nav-item">
+                  <a href="{{ shop.instagram_url }}" class="nav-link" target="_blank">Instagram</a>
+                </li>
+              {% endif %}
+              {% if shop.tiktok_url %}
+                <li class="nav-item">
+                  <a href="{{ shop.tiktok_url }}" class="nav-link" target="_blank">TikTok</a>
+                </li>
+              {% endif %}
+              {% if shop.youtube_url %}
+                <li class="nav-item">
+                  <a href="{{ shop.youtube_url }}" class="nav-link" target="_blank">YouTube</a>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    {# ===================== BOTTOM BAR ============================= #}
+    <div class="cp-footer-bottom">
+      <span>© {{ shop.name }}. All rights reserved.</span>
+      <span>Designed by EngineX.</span>
+    </div>
+  </div>
+</footer>
+{% endif %}
